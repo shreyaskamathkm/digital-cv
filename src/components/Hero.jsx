@@ -1,177 +1,71 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
-import {
-  Brain,
-  Eye,
-  Cpu,
-  Rocket,
-  Linkedin,
-  Github,
-  GraduationCap,
-} from 'lucide-react';
+import { cv } from '../data/cv';
 import '../styles/Hero.css';
 
 const Hero = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const { hero } = cv;
 
   return (
-    <section className="hero" ref={ref} id="top">
-      <motion.div className="hero-content" style={{ y, opacity }}>
-        <div className="hero-image-container">
-          <img
-            src={`${import.meta.env.BASE_URL}images/shreyas.jpg`}
-            alt="Shreyas Kamath"
-            className="hero-image"
-          />
+    <section className="hero" id="top">
+      <div className="wrap">
+        <div className="eyebrow mono">{hero.eyebrow}</div>
+
+        <div className="hero-grid">
+          <div>
+            <h1>
+              Shreyas
+              <br />
+              <span>Kamath</span>
+            </h1>
+
+            <div className="hero-role">
+              <b>{cv.role}</b>
+              <span className="slash">/</span>
+              <span>{cv.company}</span>
+              <span className="slash">/</span>
+              <span>{cv.location}</span>
+            </div>
+
+            <p className="lede">
+              <strong>{hero.ledeLead}</strong>
+              {hero.ledeRest}
+            </p>
+
+            <div className="actions">
+              <a className="btn btn-primary" href="#experience">
+                Explore the work <span aria-hidden="true">↘</span>
+              </a>
+              <a className="btn" href={`mailto:${cv.email}`}>
+                Email <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="console" aria-label="Profile photo">
+            <div className="console-bar">
+              <span>PROFILE / SKM-2026</span>
+              <span className="live">Active</span>
+            </div>
+
+            <div className="console-body">
+              <div className="portrait-box">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/shreyas-portrait.jpg`}
+                  alt="Shreyas Kamath"
+                />
+                <span className="portrait-label">Shreyas Kamath / PhD</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <motion.h1
-          className="hero-title"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.2, 0.65, 0.3, 0.9] }}
-        >
-          Shreyas Kamath
-        </motion.h1>
-
-        <motion.h2
-          className="hero-role"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          style={{
-            fontSize: '24px',
-            fontWeight: 600,
-            color: 'var(--accent-blue)',
-            marginBottom: '16px',
-          }}
-        >
-          Senior ML Engineer · SimpliSafe
-        </motion.h2>
-
-        <motion.p
-          className="hero-mission"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          style={{
-            maxWidth: '600px',
-            margin: '0 auto 32px',
-            fontSize: '18px',
-            lineHeight: '1.6',
-            color: 'var(--text-secondary)',
-          }}
-        >
-          From publishing computer vision research cited by 500+ to building AI
-          models deployed at national scale — I bridge the gap between what's
-          possible in the lab and what works in production.
-        </motion.p>
-
-        <motion.p
-          className="hero-subtitle"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.8,
-            delay: 0.3,
-            ease: [0.2, 0.65, 0.3, 0.9],
-          }}
-        >
-          <span
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-          >
-            <Brain size={20} color="#FF6B6B" /> AI Expertise
-          </span>
-          <span className="separator" style={{ margin: '0 10px' }}>
-            |
-          </span>
-          <span
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-          >
-            <Eye size={20} color="#4ECDC4" /> Computer Vision
-          </span>
-          <span className="separator" style={{ margin: '0 10px' }}>
-            |
-          </span>
-          <span
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-          >
-            <Cpu size={20} color="#FFE66D" /> Deep Learning
-          </span>
-        </motion.p>
-
-        <motion.div
-          className="hero-actions"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          style={{
-            display: 'flex',
-            gap: '20px',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <div style={{ display: 'flex', gap: '15px' }}>
-            <a
-              href="https://www.linkedin.com/in/shreyaskamath/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                color: 'var(--text-secondary)',
-                transition: 'color 0.3s',
-              }}
-              onMouseOver={(e) => (e.target.style.color = '#0077b5')}
-              onMouseOut={(e) =>
-                (e.target.style.color = 'var(--text-secondary)')
-              }
-            >
-              <Linkedin size={24} />
-            </a>
-            <a
-              href="https://github.com/shreyaskamathkm"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                color: 'var(--text-secondary)',
-                transition: 'color 0.3s',
-              }}
-              onMouseOver={(e) => (e.target.style.color = '#fff')}
-              onMouseOut={(e) =>
-                (e.target.style.color = 'var(--text-secondary)')
-              }
-            >
-              <Github size={24} />
-            </a>
-            <a
-              href="https://scholar.google.com/citations?user=dMTASX8AAAAJ&hl=en"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                color: 'var(--text-secondary)',
-                transition: 'color 0.3s',
-              }}
-              onMouseOver={(e) => (e.target.style.color = '#4285F4')}
-              onMouseOut={(e) =>
-                (e.target.style.color = 'var(--text-secondary)')
-              }
-            >
-              <GraduationCap size={24} />
-            </a>
-          </div>
-        </motion.div>
-      </motion.div>
-
-      <div className="hero-background">
-        {/* Abstract background element */}
-        <div className="glow-orb"></div>
+        <div className="hero-specs">
+          {hero.specs.map((spec) => (
+            <div key={spec.label}>
+              <b>{spec.value}</b>
+              <span>{spec.label}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
