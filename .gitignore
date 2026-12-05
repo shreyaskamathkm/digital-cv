@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .env
+# Private working files (never deploy)
+.private/
+
+# Local documents
+Refile_*.docx
